@@ -1,63 +1,83 @@
 # NovaGen Lab Classification Project
 
-An end-to-end machine learning pipeline built to find the most robust and high-recall model for NovaGen Lab's dataset. This project evaluates multiple classification algorithms, addressing real-world optimization challenges, debugging standard metric logging errors, and ultimately utilizing advanced ensemble methods to achieve top-tier performance.
+An end-to-end predictive framework designed for high-recall binary classification on medical and scientific screening data. This repository documents a comprehensive machine learning pipeline that scales from classical statistical baselines to advanced distance-based models, decision forests, and complex ensemble architectures (Voting and Stacking Classifiers).
 
 ---
 
 ## 📌 Project Overview
-In critical medical or scientific domains like NovaGen Lab, missing a positive case (**False Negative**) can be incredibly costly or dangerous. Therefore, the primary goal of this project was to optimize for **Recall** while maintaining excellent overall accuracy.
 
-The workflow spans from standard linear baselines to advanced distance-based, probabilistic, and complex ensemble tree architectures (Voting and Stacking Classifiers).
-
----
-
-## 📊 Model Performance Summary
-
-After rigorous testing, evaluation, and clearing up standard notebook execution bugs, here are the official final results from the test dataset:
-
-| Model | Recall | Accuracy |
-| :--- | :---: | :---: |
-| **Gradient Boosting** 🏆 | **95.0%** | **94.9%** |
-| Random Forest | 94.8% | 92.9% |
-| Support Vector Machine (SVM) | 94.3% | 93.4% |
-| Stacking Classifier | 93.9% | 93.8% |
-| Voting Classifier | 92.8% | 91.8% |
-| Decision Tree | 91.5% | 91.4% |
-| K-Nearest Neighbors (KNN) | 88.7% | 88.5% |
-| Logistic Regression (Baseline) | 83.9% | 82.3% |
-| Naive Bayes | 81.0% | 82.1% |
+The **NovaGen Lab Classification Project** focuses on identifying anomalies within a specialized corporate dataset (`novagen_dataset.csv`). Evaluating multiple algorithms side-by-side using a fixed testing split of 1,910 samples (900 healthy, 1,010 unhealthy), this project serves as a showcase for model evaluation, rigorous metrics handling, and ensemble engineering optimized for critical real-world diagnostic applications.
 
 ---
 
-## ⚡ Key Takeaways & Project Evolution
+## 🔬 Domain Justification: Why Recall Dominates
 
-* **The Baseline:** Started with a simple `Logistic Regression` model (`C=12`) which generalized well (~82.3% accuracy) without overfitting, establishing a stable foundation.
-* **The Ensemble Breakthrough:** Moving to non-linear tree-based models and ensembles dramatically boosted performance. 
-* **The Champion:** **Gradient Boosting** emerged as the clear winner for NovaGen Lab, striking the absolute best balance for the domain with **95.0% Recall** and **94.9% Accuracy**.
-* **Engineering Notes:** Implementing the `StackingClassifier` and `VotingClassifier` required ensuring `probability=True` on the SVM base estimator to facilitate soft-voting probability calculations. 
+In medical and scientific screening contexts, standard accuracy is rarely a sufficient benchmark. For NovaGen Lab, our metric selection is guided by a clear assessment of error costs:
 
----
+* **The Danger of False Negatives (High Recall Priority):** Predicting a patient is healthy when they are actually unhealthy is a critical failure. Missing a true positive case delays mandatory treatment or behavioral intervention, leading to dangerous clinical outcomes.
+* **The Cost of False Positives:** Predicting a patient is unhealthy when they are actually healthy only triggers a harmless follow-up screening or routine verification test.
 
-## 🏅 Best Model Selection Criteria
-
-- **Strict Recall Optimization:**  
-  → Gradient Boosting (95.0% Recall, 94.9% Accuracy)
-
-- **Balanced Ensemble Performance:**  
-  → Stacking Classifier (93.9% Recall, 93.8% Accuracy)
-
-This ensures clarity for readers on why Gradient Boosting is the champion, while Stacking remains a strong alternative for balanced performance.
+Because missing a positive case carries a significantly higher risk and operational liability, our primary objective is to maximize **Recall** ($\frac{\text{True Positives}}{\text{True Positives} + \text{False Negatives}}$) to catch every possible true positive instance.
 
 ---
 
-## 🛠️ Tech Stack & Dependencies
-* **Language:** Python 3
-* **Environment:** Jupyter Notebook / JupyterLab
-* **Libraries:** `scikit-learn`, `pandas`, `numpy`
+## ⚙️ Technical Highlights
+
+* **Strategic Scaling Framework:** Standardized features consistently across algorithms to ensure distance-sensitive models (KNN, SVM) perform reliably beside tree-based structures.
+* **Advanced Ensembling Foundations:** Engineered a **Soft Voting Classifier** and a **Stacking Classifier** incorporating diverse base estimators (Logistic Regression, KNN, Support Vector Classifier, and Random Forest).
+* **Probability Mapping:** Explicitly configured the Support Vector Machine with `probability=True`. This enables crucial soft-voting probability calibrations and allowed the Stacking Classifier's final meta-estimator (`LogisticRegression`) to process continuous probability fields instead of rigid discrete labels.
 
 ---
-## 🚀 How to Run the Project
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/AICatalyst890/Novagen-Lab-Project.git
-   ```
+
+## 📊 Model Performance Benchmark
+
+The following model variants are evaluated on the 1,910-sample test set, sorted hierarchically by their strict optimization metric (**Recall**):
+
+| Model Hierarchy | Test Recall | Test Accuracy |
+| --- | --- | --- |
+| **Gradient Boosting 🏆** | **95.0%** | **94.9%** |
+| **Random Forest** | 94.8% | 92.9% |
+| **Support Vector Machine (SVM)** | 94.3% | 93.4% |
+| **Stacking Classifier** | 93.9% | 93.8% |
+| **Voting Classifier (Soft Ensemble)** | 92.8% | 91.8% |
+| **Decision Tree** | 92.17% | 91.7% |
+| **K-Nearest Neighbors (KNN)** | 88.7% | 88.5% |
+| **Logistic Regression (Baseline)** | 83.9% | 82.3% |
+| **Gaussian Naive Bayes** | 81.0% | 82.1% |
+
+### 🎯 Best Classifier Selection
+
+* **Strict Recall Champion:** If maximizing the detection of unhealthy instances is the sole objective, **Gradient Boosting** is the top-tier deployment model at **95.0% Recall** (and a matching **94.9% Accuracy**).
+* **Balanced Alternative:** For the most robust, variance-resistant ensemble configuration across both metrics, the **Stacking Classifier** offers an exceptional blend, delivering **93.9% Recall** and **93.8% Accuracy**.
+
+---
+
+## 🚀 Quick Installation & Setup
+
+1. **Clone this repository:**
+```bash
+git clone https://github.com/AICatalyst890/Novagen-Lab-Project.git
+cd Novagen-Lab-Project
+
+```
+
+2. **Install core dependencies:**
+```bash
+pip install -r requirements.txt
+
+```
+
+3. **Launch the workspace:**
+```bash
+jupyter lab novagen_lab.ipynb
+
+```
+
+---
+
+## 📂 Repository Structure
+
+* `novagen_lab.ipynb` — Main Jupyter Notebook featuring data analysis, hyperparameter tuning, metric logging fixes, and final ensemble evaluations.
+* `novagen_dataset.csv` — Anonymized laboratory dataset containing 1,910 test target tracking profiles.
+* `requirements.txt` — Package management file listing matching dependencies (`scikit-learn`, `pandas`, `numpy`).
+* `README.md` — Project summary, domain explanations, and performance benchmarking records.

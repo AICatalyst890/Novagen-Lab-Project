@@ -1,9 +1,4 @@
-# Data Manipulation & Analysis
-pandas>=2.0.0
-numpy>=1.24.0
-
-# Machine Learning Pipeline
-scikit-learn>=1.2.0
-
-# Optional: Interactive Environment
-jupyterlab>=4.0.0
+pandas
+numpy
+scikit-learn
+jupyterlab
